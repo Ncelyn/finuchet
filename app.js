@@ -9,6 +9,7 @@ const T = ['Зарождение учёта', 'Принципы, предмет 
 const CATS = [
   ['Прошлые варианты: Google Формы', [1, 2, 3].map(n => ['f' + n, 'Тест ' + n])],
   ['Прошлые варианты: Quizlet', [['q1', 'Фин учет тесты'], ['q2', 'Проводки'], ['q3', 'Подготовка к экзамену']]],
+  ['Новые варианты', [3, 4].map(n => ['n' + n, 'Тест ' + n])],
   ['Задачник по темам', T.slice(0, 11).map((t, i) => ['z' + (i + 1), (i + 1) + '. ' + t])],
   ['OnlineTestPad', T.map((t, i) => ['o' + (i + 1), (i + 1) + '. ' + t])],
   ['Дополнительные вопросы от Claude', [['m', 'База в логике преподавателя']]]
@@ -103,7 +104,7 @@ $('cats').onclick = e => {
 };
 $('cnt').onchange = bar;
 $('go').onclick = () => { const p = pool(), n = +$('cnt').value || p.length; start(($('ord').value === 'r' ? mix(p) : p).slice(0, n)) };
-$('exam').onclick = () => { let p = uniq(mix(Q)); if ($('x1').checked) p = p.filter(q => !q.s.some(s => s[0] === 'o' && +s.slice(1) > 11)); start(p.slice(0, 30), $('xt').checked ? 2 : 1) };
+$('exam').onclick = () => { let p = uniq(mix(Q)); if ($('x1').checked) p = p.filter(q => !q.t && !q.s.some(s => s[0] === 'o' && +s.slice(1) > 11)); start(p.slice(0, 30), $('xt').checked ? 2 : 1) };
 $('fix').onclick = () => start(mix(Q.filter(q => st[q.i] === 0)));
 $('disp').onclick = dispute; $('resume').onclick = draw;
 $('dgo').onclick = () => start(mix(disputed()));
